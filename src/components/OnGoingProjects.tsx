@@ -6,27 +6,27 @@ import { glassCard } from "@/lib/constants/style";
 
 const PROJECT_PHOTOS = [
     {
-        src: "https://i.ibb.co.com/9kCzFN31/6.png",
+        src: "/images/construction/1.webp",
         caption: "মূল স্ট্রাকচার — ৫ম তলা পর্যন্ত ঢালাই সম্পন্ন",
     },
     {
-        src: "https://i.ibb.co.com/5x1XNx80/5.png",
+        src: "/images/construction/2.webp",
         caption: "কলাম ও বিম রিইনফোর্সমেন্ট কাজ চলমান",
     },
     {
-        src: "https://i.ibb.co.com/3YBdNnqw/4.png",
+        src: "/images/construction/3.webp",
         caption: "সাইট থেকে সরেজমিনে পরিদর্শন",
     },
     {
-        src: "https://i.ibb.co.com/sJkYRGmV/3.png",
+        src: "/images/construction/4.webp",
         caption: "গ্রাউন্ড ফ্লোর প্লাস্টার কাজ",
     },
     {
-        src: "https://i.ibb.co.com/JRZtSvpD/2.png",
+        src: "/images/construction/5.webp",
         caption: "ফ্লোর অনুযায়ী নির্মাণ অগ্রগতি",
     },
     {
-        src: "https://i.ibb.co.com/HD3fpCyR/before.png",
+        src: "/images/construction/6.webp",
         caption: "নির্মাণ শ্রমিকদের কর্মব্যস্ততা",
     },
 ];

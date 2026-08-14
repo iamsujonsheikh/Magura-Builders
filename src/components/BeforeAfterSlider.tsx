@@ -16,8 +16,8 @@ type BeforeAfterSliderProps = {
 
 // BEFORE AFTER SLIDER COMPONENT
 export const BeforeAfterSlider = ({
-    beforeImage = "https://i.ibb.co.com/HD3fpCyR/before.png",
-    afterImage = "https://i.ibb.co.com/vCfDqQPP/after.png",
+    beforeImage = "/images/compare/before.webp",
+    afterImage = "/images/compare/after.webp",
     beforeLabel = "আগে",
     afterLabel = "এখন",
     title = "নির্মাণ থেকে নিজের ঘর — নিজের চোখে দেখুন",

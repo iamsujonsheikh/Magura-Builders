@@ -21,7 +21,7 @@ export const ProjectMission = () => {
                 {/* Left: project render image */}
                 <div className="relative aspect-4/5 w-full overflow-hidden rounded-2xl border border-white/10 shadow-xl shadow-primary-dark/20">
                     <Image
-                        src="https://i.ibb.co.com/vxyX1Hx9/flat.png"
+                        src="/images/mariums_tower.webp"
                         alt="সিফুর — চলমান আবাসিক প্রকল্পের থ্রিডি রেন্ডার"
                         fill
                         sizes="(max-width: 1024px) 100vw, 50vw"
