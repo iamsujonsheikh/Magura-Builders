@@ -1,22 +1,31 @@
 @import "tailwindcss";
 
+/* ---- App-level tokens ---- */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #052a19;
 }
 
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Primary: Forest Green (logo base #083E26) */
+  --color-primary-light: #1e6c3d;
+  --color-primary: #083e26;
+  --color-primary-dark: #052a19;
+
+  /* Secondary: Gold (logo base #C69935) */
+  --color-secondary-light: #e1be68;
+  --color-secondary: #c69935;
+  --color-secondary-dark: #8c5c11;
+
+  /* Neutral: warm gray for text/borders/surfaces */
+  --color-neutral-light: #f4f3f0;
+  --color-neutral: #a9a69c;
+  --color-neutral-dark: #403d37;
 }
 
 body {
