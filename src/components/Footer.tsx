@@ -18,7 +18,7 @@ export const Footer = () => {
     const year = new Date().getFullYear();
 
     return (
-        <footer className="relative z-10 mt-20 px-6 pb-8">
+        <footer className="relative z-10 mt-10 px-3 pb-8">
             <div className={`mx-auto w-full max-w-6xl p-8 sm:p-10 ${glassCard.base}`}>
                 <div className="grid grid-cols-1 gap-10 sm:grid-cols-3">
                     {/* Brand */}
