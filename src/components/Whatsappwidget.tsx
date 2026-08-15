@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { X } from "lucide-react";
+import { SITE } from "@/lib/constants/site";
+import { WHATSAPP_CONTENT } from "@/lib/constants/data";
 
-const WHATSAPP_NUMBER = "+880 1715-368881";
-const AGENT_NAME = "Md. Saifuzzaman";
-const AGENT_PHOTO = "https://i.ibb.co.com/WpjX9G2P/Saifuzzaman.jpg";
-const WHATSAPP_ICON = "https://i.ibb.co.com/WNw3F18H/whatsapp.png";
-const AGENT_MESSAGE =
-    "আসসালামু আলাইকুম। মারিয়ামস টাওয়ার সম্পর্কে কিছু জানতে চান?";
+const WHATSAPP_NUMBER = SITE.phoneHref;
+const AGENT_NAME = SITE.whatsappAgentName;
+const AGENT_PHOTO = WHATSAPP_CONTENT.agentPhoto;
+const WHATSAPP_ICON = WHATSAPP_CONTENT.icon;
+const AGENT_MESSAGE = WHATSAPP_CONTENT.message;
 
 function WhatsAppIcon({ size = 26 }: { size?: number }) {
     // eslint-disable-next-line @next/next/no-img-element

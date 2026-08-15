@@ -3,33 +3,8 @@
 import { useState } from "react";
 import { X, ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { glassCard } from "@/lib/constants/style";
-
-const PROJECT_PHOTOS = [
-    {
-        src: "/images/construction/1.webp",
-        caption: "মূল স্ট্রাকচার — ৫ম তলা পর্যন্ত ঢালাই সম্পন্ন",
-    },
-    {
-        src: "/images/construction/2.webp",
-        caption: "কলাম ও বিম রিইনফোর্সমেন্ট কাজ চলমান",
-    },
-    {
-        src: "/images/construction/3.webp",
-        caption: "সাইট থেকে সরেজমিনে পরিদর্শন",
-    },
-    {
-        src: "/images/construction/4.webp",
-        caption: "গ্রাউন্ড ফ্লোর প্লাস্টার কাজ",
-    },
-    {
-        src: "/images/construction/5.webp",
-        caption: "ফ্লোর অনুযায়ী নির্মাণ অগ্রগতি",
-    },
-    {
-        src: "/images/construction/6.webp",
-        caption: "নির্মাণ শ্রমিকদের কর্মব্যস্ততা",
-    },
-];
+import { PROJECT_PHOTOS } from "@/lib/constants/data";
+import { Section } from "@/components/Section";
 
 // ONGOING PROJECT COMPONENT
 export const OnGoingProjects = () => {
@@ -47,42 +22,40 @@ export const OnGoingProjects = () => {
         );
 
     return (
-        <section id="projects" className="relative z-10 px-6 py-16 sm:py-24">
-            <div className="mx-auto w-full max-w-6xl">
-                {/* Header */}
-                <div className="text-center">
-                    <h2 className="mt-2 font-heading text-3xl font-bold text-white sm:text-4xl">
-                        চলমান প্রকল্প দেখুন
-                    </h2>
-                    <p className="mt-3 text-sm text-white/70">
-                        সরেজমিনে তোলা সাম্প্রতিক ছবিতে দেখুন আমাদের নির্মাণকাজের অগ্রগতি
-                    </p>
-                </div>
+        <Section id="projects" spacing="md" maxWidth="xl">
+            {/* Header */}
+            <div className="text-center">
+                <h2 className="font-heading text-2xl font-semibold text-white sm:text-4xl">
+                    চলমান প্রকল্প দেখুন
+                </h2>
+                <p className="mt-3 text-sm text-white/70">
+                    সরেজমিনে তোলা সাম্প্রতিক ছবিতে দেখুন আমাদের নির্মাণকাজের অগ্রগতি
+                </p>
+            </div>
 
-                {/* Photo grid */}
-                <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3">
-                    {PROJECT_PHOTOS.map((photo, index) => (
-                        <button
-                            key={photo.src}
-                            type="button"
-                            onClick={() => setActiveIndex(index)}
-                            className={`group relative spect-4/3 overflow-hidden ${glassCard.base}`}
-                        >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                                src={photo.src}
-                                alt={photo.caption}
-                                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                            />
-                            <div className="absolute inset-0 flex items-end bg-linear-to-t from-primary-dark/80 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                                <p className="text-xs font-medium text-white">{photo.caption}</p>
-                            </div>
-                            <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-primary-dark/60 text-white opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
-                                <Expand size={14} />
-                            </span>
-                        </button>
-                    ))}
-                </div>
+            {/* Photo grid */}
+            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
+                {PROJECT_PHOTOS.map((photo, index) => (
+                    <button
+                        key={photo.src}
+                        type="button"
+                        onClick={() => setActiveIndex(index)}
+                        className={`group relative spect-4/3 overflow-hidden ${glassCard.base}`}
+                    >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                            src={photo.src}
+                            alt={photo.caption}
+                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 flex items-end bg-linear-to-t from-primary-dark/80 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                            <p className="text-xs font-medium text-white">{photo.caption}</p>
+                        </div>
+                        <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-primary-dark/60 text-white opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+                            <Expand size={14} />
+                        </span>
+                    </button>
+                ))}
             </div>
 
             {/* Lightbox */}
@@ -147,6 +120,6 @@ export const OnGoingProjects = () => {
                     </button>
                 </div>
             )}
-        </section>
+        </Section>
     );
 };

@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { BEFORE_AFTER_CONTENT } from "@/lib/constants/data";
+import { Section } from "@/components/Section";
 
 type BeforeAfterSliderProps = {
     beforeImage?: string;
@@ -18,10 +20,10 @@ type BeforeAfterSliderProps = {
 export const BeforeAfterSlider = ({
     beforeImage = "/images/compare/before.webp",
     afterImage = "/images/compare/after.webp",
-    beforeLabel = "আগে",
-    afterLabel = "এখন",
-    title = "নির্মাণ থেকে নিজের ঘর — নিজের চোখে দেখুন",
-    subtitle = "একই ফ্ল্যাট, দুই সময়ে। স্লাইড করে দেখুন কাঁচা কাঠামো থেকে কীভাবে গড়ে উঠছে একটি সম্পূর্ণ বাসযোগ্য বাড়ি।",
+    beforeLabel = BEFORE_AFTER_CONTENT.beforeLabel,
+    afterLabel = BEFORE_AFTER_CONTENT.afterLabel,
+    title = BEFORE_AFTER_CONTENT.title,
+    subtitle = BEFORE_AFTER_CONTENT.subtitle,
     className = "",
     initialPosition = 50,
 }: BeforeAfterSliderProps) => {
@@ -73,11 +75,11 @@ export const BeforeAfterSlider = ({
     }, []);
 
     return (
-        <section className={`relative z-10 px-6 py-16 sm:py-24 ${className}`}>
+        <Section spacing="md" maxWidth="full" className={className}>
             {(title || subtitle) && (
-                <div className="mx-auto mb-10 max-w-2xl text-center">
+                <div className="mx-auto mb-6 max-w-2xl text-center">
                     {title && (
-                        <h2 className="mb-3 font-heading text-3xl font-bold leading-tight text-white sm:text-4xl">
+                        <h2 className="mb-3 font-heading text-2xl font-semibold leading-tight text-white sm:text-3xl">
                             {title}
                         </h2>
                     )}
@@ -197,6 +199,6 @@ export const BeforeAfterSlider = ({
                     </span>
                 </div>
             </div>
-        </section>
+        </Section>
     );
 };

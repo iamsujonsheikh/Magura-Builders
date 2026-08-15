@@ -2,19 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { glassCard } from "@/lib/constants/style";
+import { SITE } from "@/lib/constants/site";
+import { NAV_ITEMS } from "@/lib/constants/data";
 
-const navItems = [
-    { label: "হোম", href: "#home" },
-    { label: "আমাদের সম্পর্কে", href: "#about" },
-    { label: "প্রজেক্ট", href: "#projects" },
-    { label: "সার্ভিস", href: "#services" },
-    { label: "যোগাযোগ", href: "#contact" },
-];
+const footerNavItems = [...NAV_ITEMS, { label: "যোগাযোগ", href: "#contact" }];
 
 const contactInfo = [
-    { icon: MapPin, text: "মাগুরা সদর, মাগুরা" },
-    { icon: Phone, text: "+880 1715-368881" },
-    { icon: Mail, text: "magurabuilders@gmail.com" },
+    { icon: MapPin, text: SITE.address },
+    { icon: Phone, text: SITE.phone },
+    { icon: Mail, text: SITE.email },
 ];
 
 // FOOTER COMPONENT
@@ -30,13 +26,13 @@ export const Footer = () => {
                         <Link href="#home" className="flex items-center gap-2">
                             <Image
                                 src="/logo.png"
-                                alt="মাগুরা বিল্ডার্স লোগো"
-                                width={36}
-                                height={36}
-                                className="h-9 w-9 rounded-full object-cover"
+                                alt={`${SITE.name} লোগো`}
+                                width={44}
+                                height={44}
+                                className="h-11 w-11 rounded-full border-2 border-white object-cover"
                             />
-                            <span className="font-heading text-lg font-semibold tracking-tight text-white">
-                                মাগুরা বিল্ডার্স
+                            <span className="font-heading text-lg font-semibold tracking-tight text-secondary-light">
+                                {SITE.name}
                             </span>
                         </Link>
                         <p className="mt-4 max-w-xs text-sm leading-6 text-white/70">
@@ -51,7 +47,7 @@ export const Footer = () => {
                             কুইক লিংক
                         </h4>
                         <ul className="mt-4 flex flex-col gap-2">
-                            {navItems.map((item) => (
+                            {footerNavItems.map((item) => (
                                 <li key={item.href}>
                                     <Link
                                         href={item.href}
@@ -83,7 +79,7 @@ export const Footer = () => {
                 {/* Divider */}
                 <div className="mt-10 border-t border-white/10 pt-6">
                     <p className="text-center text-xs text-white/50">
-                        &copy; {year} মাগুরা বিল্ডার্স। সর্বস্বত্ব সংরক্ষিত।
+                        &copy; {year} {SITE.name}। সর্বস্বত্ব সংরক্ষিত।
                     </p>
                 </div>
             </div>
