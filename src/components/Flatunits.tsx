@@ -62,15 +62,16 @@ export const FlatUnits = () => {
                                 </span>
                             </div>
 
-                            {/* Details list */}
-                            <ul className="mt-4 flex flex-col gap-2.5">
+                            {/* Details grid (2 columns, compressed height, with divider) */}
+                            <ul className="relative mt-4 grid grid-cols-2 gap-x-6 gap-y-3">
+                                <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/15" />
                                 {unit.details.map(({ icon: Icon, label, value }) => (
                                     <li
                                         key={label}
-                                        className="flex items-center justify-between text-sm text-white/80"
+                                        className="flex items-center justify-between gap-2 text-sm text-white/80"
                                     >
-                                        <span className="flex items-center gap-2">
-                                            <Icon size={15} className="text-secondary" />
+                                        <span className="flex items-center gap-1.5">
+                                            <Icon size={15} className="shrink-0 text-secondary" />
                                             {label}:
                                         </span>
                                         <span className="font-medium text-white">{value}</span>

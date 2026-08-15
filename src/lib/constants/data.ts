@@ -224,11 +224,8 @@ export const BUYING_GUIDE_ITEMS = [
 ] as const;
 
 // ==================== FLAT UNITS ====================
-const commonUnitDetails = [
-    { icon: BedDouble, label: "বেডরুম", value: "৩টি" },
-    { icon: Bath, label: "বাথরুম", value: "৩টি" },
-];
-
+// Order: বেডরুম, ডাইনিং, লিভিং, বাথরুম, কিচেন, বারান্দা
+// (2-column grid এ বাম-ডান সাজানোর জন্য এই order গুরুত্বপূর্ণ)
 export const FLAT_UNITS = [
     {
         id: "A",
@@ -237,11 +234,12 @@ export const FLAT_UNITS = [
         available: true,
         availableCount: 1,
         details: [
-            ...commonUnitDetails,
-            { icon: DoorOpen, label: "বারান্দা", value: "৩টি" },
+            { icon: BedDouble, label: "বেডরুম", value: "৩টি" },
             { icon: UtensilsCrossed, label: "ডাইনিং", value: "১টি" },
             { icon: Sofa, label: "লিভিং", value: "১টি" },
+            { icon: Bath, label: "বাথরুম", value: "৩টি" },
             { icon: ChefHat, label: "কিচেন", value: "১টি" },
+            { icon: DoorOpen, label: "বারান্দা", value: "৩টি" },
         ],
     },
     {
@@ -250,11 +248,12 @@ export const FLAT_UNITS = [
         size: "১৩৮০ SFT (Gross)",
         available: false,
         details: [
-            ...commonUnitDetails,
-            { icon: DoorOpen, label: "বারান্দা", value: "৩টি" },
+            { icon: BedDouble, label: "বেডরুম", value: "৩টি" },
             { icon: UtensilsCrossed, label: "ডাইনিং", value: "১টি" },
             { icon: Sofa, label: "লিভিং", value: "১টি" },
+            { icon: Bath, label: "বাথরুম", value: "৩টি" },
             { icon: ChefHat, label: "কিচেন", value: "১টি" },
+            { icon: DoorOpen, label: "বারান্দা", value: "৩টি" },
         ],
     },
     {
@@ -263,11 +262,12 @@ export const FLAT_UNITS = [
         size: "১৫৯০ SFT (Gross)",
         available: false,
         details: [
-            ...commonUnitDetails,
-            { icon: DoorOpen, label: "বারান্দা", value: "৪টি" },
+            { icon: BedDouble, label: "বেডরুম", value: "৩টি" },
             { icon: UtensilsCrossed, label: "ডাইনিং", value: "১টি" },
             { icon: Sofa, label: "লিভিং", value: "১টি" },
+            { icon: Bath, label: "বাথরুম", value: "৩টি" },
             { icon: ChefHat, label: "কিচেন", value: "১টি" },
+            { icon: DoorOpen, label: "বারান্দা", value: "৪টি" },
         ],
     },
 ];
