@@ -4,6 +4,7 @@ import {
     Building2, LayoutGrid, PaintRoller, Zap, ArrowUpDown, Fuel, Car, Droplets, ShieldCheck, Wallet,
     Building2 as Building2Status, KeyRound, Ban,
     MapPinned, ClipboardCheck, ScrollText, PiggyBank,
+    CheckCircle2,
 } from "lucide-react";
 
 // ==================== NAVIGATION ====================
@@ -19,8 +20,6 @@ export const NAV_ITEMS = [
 export const HERO_CONTENT = {
     titleTop: "মাগুরার মাটিতে",
     titleBottom: "আপনার স্বপ্নের ঠিকানা",
-    subtitle:
-        "মাগুরার মাটিতে শুরু হচ্ছে নতুন এক যাত্রা — যার ভিত্তি মজবুত, প্রতিশ্রুতি স্বচ্ছ। মাগুরা বিল্ডার্স জমি নির্বাচন থেকে হস্তান্তর পর্যন্ত প্রতিটি ধাপে থাকে আপনার পাশে। মানসম্পন্ন নির্মাণ, সময়মতো ডেলিভারি আর নির্ভরযোগ্য সেবা নিয়ে আমরা গড়ে তুলছি মাগুরার সবচেয়ে বিশ্বস্ত আবাসন প্রকল্প।",
     ctaPrimary: "চলমান প্রকল্প দেখুন",
     ctaSecondary: "কথা বলুন আমাদের সাথে",
 } as const;
@@ -28,9 +27,9 @@ export const HERO_CONTENT = {
 // ==================== PROJECT MISSION ====================
 export const MISSION_STATS = [
     { label: "অবস্থান", value: "মাগুরা সদর, মাগুরা" },
-    { label: "প্রকল্পের ধরন", value: "৭ তলা আবাসিক ভবন" },
-    { label: "নির্মাণ শুরু", value: "জানুয়ারি ২০২৫" },
-    { label: "হস্তান্তরের লক্ষ্যমাত্রা", value: "ডিসেম্বর ২০২৭" },
+    { label: "প্রকল্পের ধরন", value: "৬ তলা আবাসিক ভবন" },
+    { label: "নির্মাণ শুরু", value: " জানুয়ারি - ২০২৭" },
+    { label: "হস্তান্তরের লক্ষ্যমাত্রা", value: "ডিসেম্বর - ২০২৮" },
 ] as const;
 
 // ==================== ONGOING PROJECTS (PHOTO GALLERY) ====================
@@ -55,14 +54,14 @@ export const OVERVIEW_ITEMS = [
         accent: "border-t-secondary",
         iconColor: "text-secondary",
         title: "Typical Floor",
-        details: ["প্রতি তলায় ২টি ফ্ল্যাট", "প্রতি ফ্ল্যাটের উল্লেখিত এরিয়া: ১,৫৮৮ বর্গফুট"],
+        details: ["প্রতি তলায় ২টি ফ্ল্যাট", "প্রতি ফ্ল্যাটের আয়তন: ১,১৫৮ বর্গফুট"],
     },
     {
         icon: Building2,
         accent: "border-t-emerald-400",
         iconColor: "text-emerald-400",
         title: "Building Footprint",
-        details: ["প্লানে মোট মাত্রা: ৫৫' × ৪৭'-৩\"", "কেন্দ্রীয় সিঁড়ি ও লিফট লবি"],
+        details: ["প্লানে মোট মাত্রা: ৫৫' × ৪৭'-৫\"", "কেন্দ্রীয় সিঁড়ি ও লিফট লবি"],
     },
     {
         icon: BedDouble,
@@ -86,7 +85,7 @@ export const SPACE_PLAN_ITEMS = [
         icon: Sofa,
         accent: "border-t-emerald-400",
         iconColor: "text-emerald-400",
-        title: "লিভিং ও ডাইনিং",
+        title: "ড্রয়িং ও ডাইনিং",
         measurements: ["Drawing : ১৬′-৬″ × ১১′-৮″", "Dining : ৮′-৫″ × ৭′-৮″", "Kitchen : ৭′-৩″ × ৬′-০″"],
         note: "সামনের দিকে ব্যালকনি এবং কেন্দ্রীয় প্রবেশপথ।",
     },
@@ -100,36 +99,71 @@ export const SPACE_PLAN_ITEMS = [
     },
 ];
 
+
+// export const COMPARISON_ROWS = [
+//     { label: "স্ট্রাকচার + প্লাস্টার", semi: true, full: true },
+//     { label: "লিফট/গেইট", semi: true, full: true },
+//     { label: "দরজার পাল্লা", semi: false, full: true },
+//     { label: "ভিতরের রং", semi: false, full: true },
+//     { label: "টাইলস ও ফিটিংস", semi: false, full: true },
+//     { label: "স্যানিটারি ফিটিংস", semi: false, full: true },
+//     { label: "ইলেকট্রিক ফিটিংস", semi: false, full: true },
+// ] as const;
+
+// ==================== BUILDER vs BUYER SCOPE (Semi Complete) ====================
+// টাকার অঙ্ক ছাড়া — শুধু কে কী দায়িত্বে থাকবে তার তালিকা
+// ==================== PRICING STRUCTURE COMPARISON (Semi vs Full) ====================
+// টাকার অঙ্ক ছাড়া — শুধু কোন প্যাকেজে কী কী অন্তর্ভুক্ত তার তুলনা
+export const SEMI_COMPLETE_ITEMS = [
+    "মূল বিল্ডিং",
+    "ভবনের ভিতরে ও বাহিরে প্লাস্টার",
+    "একটি সিঁড়ি ও একটি লিফট",
+    "স্যানিটারী মেইন লাইন",
+    "ভবনের মূল গেইট",
+    "প্রতিটি দরজার চৌকাঠ",
+    "ইলেকট্রিক কনসিল ওয়্যারিং",
+    "জানালা ও বেলকনি গ্রীল",
+];
+
+export const SEMI_COMPLETE_BUYER_NOTE_ITEMS = [
+    "ফ্ল্যাটের ভিতরের রং",
+    "দরজার পাল্লা",
+    "ফ্ল্যাটের ভিতরের ইলেকট্রিক ফিটিংস (তার সহ)",
+    "স্যানিটারী ফিটিংস",
+    "ফ্ল্যাটের ভিতরের টাইলস ও ফিটিংস",
+    "জানালার থাই গ্লাস (থাই গ্লাসের কালার কোম্পানীর সাথে আলোচনার মাধ্যমে ঠিক করা যাবে)",
+];
+
+export const FULL_COMPLETE_ITEMS = [
+    ...SEMI_COMPLETE_ITEMS,
+    ...SEMI_COMPLETE_BUYER_NOTE_ITEMS,
+];
+
 export const PRICING_ITEMS = [
     {
         icon: Wallet,
         accent: "border-t-secondary",
         iconColor: "text-secondary",
         title: "সেমি কমপ্লিট",
-        rate: "৳ ২,২০০ / বর্গফুট",
-        calc: "১,১৮৮ বর্গফুট × ৳২,২০০ = ৳ ২৬,১৩,৬০০",
-        total: "≈ ২৬.১৪ লক্ষ টাকা",
+        subtitle: "মূল কাঠামো ও কমন অংশ ডেভেলপার করে দিবে",
+        includedItems: SEMI_COMPLETE_ITEMS,
+        buyerNote: "নিচের কাজগুলো ফ্ল্যাট গ্রহীতা নিজে করে নিবেন:",
+        buyerItems: SEMI_COMPLETE_BUYER_NOTE_ITEMS,
     },
     {
         icon: Landmark,
         accent: "border-t-emerald-400",
         iconColor: "text-emerald-400",
         title: "ফুল কমপ্লিট",
-        rate: "৳ ২,৮০০ / বর্গফুট",
-        calc: "১,১৮৮ বর্গফুট × ৳২,৮০০ = ৳ ৩৩,২৬,৪০০",
-        total: "≈ ৩৩.২৬ লক্ষ টাকা",
+        subtitle: "ভিতরের ফিনিশিং-সহ সবকিছু ডেভেলপার করে দিবে",
+        includedItems: FULL_COMPLETE_ITEMS,
+        buyerNote: null,
+        buyerItems: [],
     },
 ];
 
-export const COMPARISON_ROWS = [
-    { label: "স্ট্রাকচার + প্লাস্টার", semi: true, full: true },
-    { label: "লিফট/জেনারেটর/গেইট/গ্যারেজ", semi: true, full: true },
-    { label: "দরজার পাল্লা", semi: false, full: true },
-    { label: "ভিতরের রং", semi: false, full: true },
-    { label: "টাইলস ও ফিটিংস", semi: false, full: true },
-    { label: "স্যানিটারি ফিটিংস", semi: false, full: true },
-    { label: "ইলেকট্রিক ফিটিংস", semi: false, full: true },
-] as const;
+export const REGISTRATION_NOTE =
+    "জমির হিসা অনুযায়ী জমিসহ ফ্ল্যাট আজীবনের জন্য সাব কবলা রেজিস্ট্রি করে দেওয়া হবে।";
 
 export const READY_FLAT_ITEMS = [
     {
@@ -141,6 +175,7 @@ export const READY_FLAT_ITEMS = [
             "প্রবেশদ্বারে মেহগনি কাঠের দরজা",
             "উন্নত মানের ডোর লক ও সিটকানি",
             "ডোর ভিউ",
+            "উন্নতমানের কলিং বেলের ব্যবস্থা থাকবে",
             "৩″ অ্যালুমিনিয়াম সেকশন স্লাইডিং জানালা",
             "৫ মিমি পুরু হোয়াইট গ্লাস",
             "পেইন্টসহ মশা ও এসএস ফ্রেম নিরাপত্তা গ্রিল",
@@ -155,6 +190,7 @@ export const READY_FLAT_ITEMS = [
             "উন্নত মানের ফ্লোর টাইলস",
             "বাথ/কিচেন টাইলসের নির্দিষ্ট সাইজ অপশন",
             "ভিতরে বার্জার/এশিয়ান পেইন্ট",
+            "কাঠে ফ্রেঞ্চ পলিশ করা হবে",
             "সিলিং ও প্লাস্টিক পেইন্ট",
             "বাইরের দেয়ালে আবহাওয়া প্রতিরোধী কোট",
             "ডাবল বার্নার গ্যাস লাইন ও উন্নত সিঙ্ক",
@@ -178,8 +214,6 @@ export const READY_FLAT_ITEMS = [
 
 export const COMMON_FACILITIES = [
     { icon: ArrowUpDown, title: "লিফট", desc: "কমন চলাচলের জন্য" },
-    { icon: Fuel, title: "জেনারেটর", desc: "পানি পাম্প, কমন স্পেস, লিফট ও পার্কিং লাইনের ব্যবস্থা" },
-    { icon: Car, title: "গ্যারেজ", desc: "কমপ্লিট গ্যারেজ; গাড়ি পার্কিং আলাদা ক্রয়যোগ্য" },
     { icon: Droplets, title: "স্যানিটারি", desc: "মেইন লাইন ও পানি সরবরাহ অবকাঠামো" },
     { icon: ShieldCheck, title: "নিরাপত্তা", desc: "মূল গেইট, গ্রিল ও কমন এরিয়া" },
 ];
@@ -224,50 +258,33 @@ export const BUYING_GUIDE_ITEMS = [
 ] as const;
 
 // ==================== FLAT UNITS ====================
-// Order: বেডরুম, ডাইনিং, লিভিং, বাথরুম, কিচেন, বারান্দা
+// Order: বেডরুম, ডাইনিং, ড্রয়িং, বাথরুম, কিচেন, বারান্দা
 // (2-column grid এ বাম-ডান সাজানোর জন্য এই order গুরুত্বপূর্ণ)
 export const FLAT_UNITS = [
     {
         id: "A",
         image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80",
-        size: "১৩৯৮ SFT (Gross)",
-        available: true,
-        availableCount: 1,
+        size: "১১৫৮ SFT (Gross)",
         details: [
             { icon: BedDouble, label: "বেডরুম", value: "৩টি" },
             { icon: UtensilsCrossed, label: "ডাইনিং", value: "১টি" },
-            { icon: Sofa, label: "লিভিং", value: "১টি" },
+            { icon: Sofa, label: "ড্রয়িং", value: "১টি" },
             { icon: Bath, label: "বাথরুম", value: "৩টি" },
             { icon: ChefHat, label: "কিচেন", value: "১টি" },
-            { icon: DoorOpen, label: "বারান্দা", value: "৩টি" },
+            { icon: DoorOpen, label: "বারান্দা", value: "২টি" },
         ],
     },
     {
         id: "B",
         image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
-        size: "১৩৮০ SFT (Gross)",
-        available: false,
+        size: "১১৫৮ SFT (Gross)",
         details: [
             { icon: BedDouble, label: "বেডরুম", value: "৩টি" },
             { icon: UtensilsCrossed, label: "ডাইনিং", value: "১টি" },
-            { icon: Sofa, label: "লিভিং", value: "১টি" },
+            { icon: Sofa, label: "ড্রয়িং", value: "১টি" },
             { icon: Bath, label: "বাথরুম", value: "৩টি" },
             { icon: ChefHat, label: "কিচেন", value: "১টি" },
-            { icon: DoorOpen, label: "বারান্দা", value: "৩টি" },
-        ],
-    },
-    {
-        id: "C",
-        image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80",
-        size: "১৫৯০ SFT (Gross)",
-        available: false,
-        details: [
-            { icon: BedDouble, label: "বেডরুম", value: "৩টি" },
-            { icon: UtensilsCrossed, label: "ডাইনিং", value: "১টি" },
-            { icon: Sofa, label: "লিভিং", value: "১টি" },
-            { icon: Bath, label: "বাথরুম", value: "৩টি" },
-            { icon: ChefHat, label: "কিচেন", value: "১টি" },
-            { icon: DoorOpen, label: "বারান্দা", value: "৪টি" },
+            { icon: DoorOpen, label: "বারান্দা", value: "২টি" },
         ],
     },
 ];
@@ -314,28 +331,23 @@ export const BOOKING_STEPS = [
     { number: 6, label: "হস্তান্তর ও রেজিস্ট্রেশন" },
 ] as const;
 
-// ==================== BOOKING STATUS ====================
-export type UnitStatus = Record<"A" | "B" | "C" | "D" | "E" | "F" | "G", 0 | 1>;
+export type UnitStatus = Record<"A" | "B", 0 | 1>;
 
 export const BOOKING_FLOORS: { floor: string; units: UnitStatus }[] = [
-    { floor: "২য়", units: { A: 0, B: 0, C: 0, D: 1, E: 0, F: 1, G: 0 } },
-    { floor: "৩য়", units: { A: 0, B: 0, C: 0, D: 1, E: 0, F: 0, G: 0 } },
-    { floor: "৪র্থ", units: { A: 0, B: 0, C: 0, D: 0, E: 1, F: 0, G: 0 } },
-    { floor: "৫ম", units: { A: 0, B: 0, C: 0, D: 1, E: 0, F: 0, G: 0 } },
-    { floor: "৬ষ্ঠ", units: { A: 0, B: 0, C: 0, D: 1, E: 0, F: 0, G: 0 } },
-    { floor: "৭ম", units: { A: 0, B: 0, C: 0, D: 1, E: 1, F: 0, G: 0 } },
-    { floor: "৮ম", units: { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, G: 0 } },
-    { floor: "৯ম", units: { A: 0, B: 0, C: 0, D: 1, E: 1, F: 0, G: 0 } },
-    { floor: "১০ম", units: { A: 1, B: 0, C: 0, D: 0, E: 0, F: 1, G: 1 } },
+    { floor: "গ্রাউন্ড ফ্লোর ", units: { A: 1, B: 1 } },
+    { floor: "২য় তলা ", units: { A: 0, B: 0 } },
+    { floor: "৩য় তলা ", units: { A: 0, B: 0 } },
+    { floor: "৪র্থ তলা ", units: { A: 1, B: 1 } },
+    { floor: "৫ম তলা ", units: { A: 1, B: 1 } },
+    { floor: "৬ষ্ঠ তলা ", units: { A: 1, B: 1 } },
 ];
 
-export const BOOKING_UNIT_KEYS: (keyof UnitStatus)[] = ["A", "B", "C", "D", "E", "F", "G"];
+export const BOOKING_UNIT_KEYS: (keyof UnitStatus)[] = ["A", "B"];
 
-export const BOOKING_FILTERS: { id: "all" | "available" | "sold"; label: string; icon: typeof Building2Status }[] = [
-    { id: "all", label: "সব ইউনিট", icon: Building2Status },
-    { id: "available", label: "খালি আছে", icon: KeyRound },
-    { id: "sold", label: "বিক্রি হয়েছে", icon: Ban },
-];
+export const BOOKING_UNIT_LABELS: Record<"A" | "B", string> = {
+    A: "দক্ষিণ",
+    B: "উত্তর",
+};
 
 // ==================== FAQ ====================
 export const FAQS = [
@@ -365,5 +377,5 @@ export const FAQS = [
 export const WHATSAPP_CONTENT = {
     agentPhoto: "/images/profile.webp",
     icon: "/images/whatsapp.png",
-    message: "আসসালামু আলাইকুম। মারিয়ামস টাওয়ার সম্পর্কে কিছু জানতে চান?",
+    message: "আসসালামু আলাইকুম। বন্ধু নীড় - ২ সম্পর্কে কিছু জানতে চান?",
 } as const;

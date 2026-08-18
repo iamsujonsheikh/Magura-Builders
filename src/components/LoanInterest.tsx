@@ -64,7 +64,7 @@ export const LoanInterest = () => {
                                     {plan.rate}
                                 </span>
                                 <span className="text-sm font-medium text-white/70">
-                                    সুদের হার (বার্ষিক)
+                                    ইন্টারেস্টে হাউস লোনের সুবিধা।
                                 </span>
                             </div>
 

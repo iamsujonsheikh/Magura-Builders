@@ -21,11 +21,11 @@ export const WhatsAppWidget = () => {
     const [open, setOpen] = useState(false);
 
     return (
-        <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+        <div className="fixed bottom-5 right-5 left-5 z-50 flex flex-col items-end gap-3 sm:left-auto">
             {/* Chat card */}
             {open && (
                 <div
-                    className="w-75 overflow-hidden rounded-2xl"
+                    className="w-full max-w-75 overflow-hidden rounded-2xl"
                     style={{
                         background: "#FFFFFF",
                         boxShadow: "0 20px 48px rgba(8,62,38,0.28)",

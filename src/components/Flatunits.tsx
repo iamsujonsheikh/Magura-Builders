@@ -4,6 +4,12 @@ import { glassCard } from "@/lib/constants/style";
 import { FLAT_UNITS } from "@/lib/constants/data";
 import { Section } from "@/components/Section";
 
+// Direction label per unit id.
+const UNIT_DIRECTION_LABELS: Record<string, string> = {
+    A: "দক্ষিণ",
+    B: "উত্তর",
+};
+
 // FLAT UNITS COMPONENT
 export const FlatUnits = () => {
     return (
@@ -19,7 +25,7 @@ export const FlatUnits = () => {
             </div>
 
             {/* Cards grid */}
-            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
                 {FLAT_UNITS.map((unit) => (
                     <div
                         key={unit.id}
@@ -39,26 +45,10 @@ export const FlatUnits = () => {
                             {/* Title row */}
                             <div className="flex items-start justify-between">
                                 <h3 className="font-heading text-lg font-bold text-white">
-                                    ইউনিট {unit.id}
+                                    ইউনিট {unit.id} - {UNIT_DIRECTION_LABELS[unit.id]}
                                 </h3>
                                 <span className="whitespace-nowrap rounded-full bg-secondary/20 px-2.5 py-1 text-[11px] font-semibold text-secondary ring-1 ring-secondary/40">
                                     {unit.size}
-                                </span>
-                            </div>
-
-                            {/* Availability */}
-                            <div className="mt-1.5">
-                                <span
-                                    className={`inline-flex items-center gap-1.5 text-xs font-semibold ${unit.available ? "text-emerald-400" : "text-red-400"
-                                        }`}
-                                >
-                                    <span
-                                        className={`inline-block h-1.5 w-1.5 rounded-full ${unit.available ? "bg-emerald-400" : "bg-red-400"
-                                            }`}
-                                    />
-                                    {unit.available
-                                        ? `${unit.availableCount} Available`
-                                        : "Sold Out"}
                                 </span>
                             </div>
 

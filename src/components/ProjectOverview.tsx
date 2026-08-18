@@ -1,11 +1,11 @@
-import { Info } from "lucide-react";
+import { Info, CheckCircle2, Circle } from "lucide-react";
 import { glassCard } from "@/lib/constants/style";
 import {
     COMMON_FACILITIES as commonFacilities,
     READY_FLAT_ITEMS as readyFlatItems,
     SPACE_PLAN_ITEMS as spacePlanItems,
     PRICING_ITEMS as pricingItems,
-    COMPARISON_ROWS as comparisonRows,
+    REGISTRATION_NOTE as registrationNote,
     OVERVIEW_ITEMS as overviewItems,
 } from "@/lib/constants/data";
 import { Section } from "@/components/Section";
@@ -74,21 +74,19 @@ export const ProjectOverview = () => {
                 ))}
             </div>
 
-            {/* Pricing heading — covers both the price cards and the
-                semi-vs-full comparison table below, since both are about
-                the same semi/full pricing decision. */}
+            {/* Pricing structure heading — semi vs full, no money figures */}
             <div className="mt-16">
                 <h2 className="font-heading text-2xl font-semibold text-white sm:text-3xl">
-                    দুই ধরনের মূল্য কাঠামো ও তুলনা
+                    দুই ধরনের কাঠামো ও তুলনা
                 </h2>
                 <p className="mt-3 max-w-2xl text-sm text-white/60 sm:text-base">
-                    আপনার নির্দেশিত রেট অনুযায়ী মূল্য এবং কোন বিকল্পে কী পাবেন তার সংক্ষিপ্ত তুলনা। চূড়ান্ত চুক্তির আগে প্রকল্প কর্তৃপক্ষের অনুমোদন প্রয়োজন।
+                    কোন বিকল্পে কী কী অন্তর্ভুক্ত থাকবে তার সংক্ষিপ্ত তুলনা। চূড়ান্ত চুক্তির আগে প্রকল্প কর্তৃপক্ষের অনুমোদন প্রয়োজন।
                 </p>
             </div>
 
-            {/* Pricing cards */}
+            {/* Semi vs Full complete cards — merged pricing + scope comparison */}
             <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
-                {pricingItems.map(({ icon: Icon, accent, iconColor, title, rate, calc, total }) => (
+                {pricingItems.map(({ icon: Icon, accent, iconColor, title, subtitle, includedItems, buyerNote, buyerItems }) => (
                     <div
                         key={title}
                         className={`overflow-hidden border-t-4 ${accent} p-6 sm:p-7 ${glassCard.base} ${glassCard.hover}`}
@@ -97,26 +95,54 @@ export const ProjectOverview = () => {
                             <Icon className={`h-5 w-5 shrink-0 ${iconColor}`} />
                             {title}
                         </h3>
-                        <p className="mt-4 text-sm font-medium text-white/90">{rate}</p>
-                        <p className="mt-2 text-sm leading-relaxed text-white/70">{calc}</p>
-                        <p className={`mt-4 border-t border-dashed border-white/10 pt-4 font-heading text-xl font-bold ${iconColor}`}>
-                            {total}
-                        </p>
+                        <p className="mt-1.5 text-sm text-white/60">{subtitle}</p>
+
+                        <ul className="mt-4 flex flex-col">
+                            {includedItems.map((item, index) => (
+                                <li
+                                    key={item}
+                                    className={`flex items-start gap-2 py-2 text-sm leading-relaxed text-white/80 ${index !== includedItems.length - 1
+                                        ? "border-b border-dashed border-white/10"
+                                        : ""
+                                        }`}
+                                >
+                                    <CheckCircle2 className={`mt-0.5 h-4 w-4 shrink-0 ${iconColor}`} />
+                                    {item}
+                                </li>
+                            ))}
+                        </ul>
+
+                        {/* Buyer-responsibility note — only shown for semi complete */}
+                        {buyerNote && buyerItems.length > 0 && (
+                            <div className="mt-4 border-t border-dashed border-white/10 pt-4">
+                                <p className="text-xs font-semibold text-white/60">{buyerNote}</p>
+                                <ul className="mt-2 flex flex-col gap-1.5">
+                                    {buyerItems.map((item) => (
+                                        <li
+                                            key={item}
+                                            className="flex items-start gap-2 text-xs leading-relaxed text-white/60"
+                                        >
+                                            <Circle className="mt-1 h-2.5 w-2.5 shrink-0 text-white/30" />
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
                     </div>
                 ))}
             </div>
 
-            {/* Pricing note */}
+            {/* Land share + registration note */}
             <div className={`mt-6 flex items-start gap-3 p-5 ${glassCard.base}`}>
                 <Info className="mt-0.5 h-5 w-5 shrink-0 text-secondary" />
                 <p className="text-sm leading-relaxed text-white/70">
-                    উপরের হিসাবটি ফ্লোর প্ল্যানে উল্লেখিত ১,১৮৮ বর্গফুটকে উদাহরণ হিসেবে ব্যবহার করে করা হয়েছে। রেজিস্ট্রেশন, ইউটিলিটি, পার্কিং বা অন্যান্য চার্জ এই হিসাবের মধ্যে ধরা হয়নি, যদি আলাদাভাবে চুক্তিতে উল্লেখ না থাকে।
+                    {registrationNote}
                 </p>
             </div>
 
-            {/* Comparison table — merged into the pricing section above
-                (no separate heading), since both cover semi vs full. */}
-            <div className={`mt-8 overflow-hidden ${glassCard.base}`}>
+            {/* Comparison table */}
+            {/* <div className={`mt-8 overflow-hidden ${glassCard.base}`}>
                 <div className="custom-scrollbar overflow-x-auto pb-2">
                     <table className="w-full min-w-105 border-collapse text-left sm:min-w-140">
                         <thead>
@@ -171,7 +197,7 @@ export const ProjectOverview = () => {
                         </tbody>
                     </table>
                 </div>
-            </div>
+            </div> */}
             <p className="mt-2 text-center text-[10px] text-white/40 sm:hidden">
                 ← ডানে-বামে স্ক্রল করে সম্পূর্ণ তুলনা দেখুন →
             </p>
@@ -219,13 +245,14 @@ export const ProjectOverview = () => {
                 <h2 className="font-heading text-2xl font-semibold text-white sm:text-3xl">
                     ভবনের কমন সুবিধা ও সার্ভিস
                 </h2>
+
                 <p className="mt-3 max-w-2xl text-sm text-white/60 sm:text-base">
                     সেমি ও ফুল উভয় বিকল্পে ডেভেলপার-প্রদত্ত কমন অবকাঠামোর সারসংক্ষেপ।
                 </p>
             </div>
 
             {/* Common facilities cards */}
-            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {commonFacilities.map(({ icon: Icon, title, desc }) => (
                     <div
                         key={title}
@@ -234,22 +261,16 @@ export const ProjectOverview = () => {
                         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-secondary/20 text-secondary ring-1 ring-secondary/40">
                             <Icon className="h-6 w-6" />
                         </div>
+
                         <h3 className="mt-4 font-heading text-base font-semibold text-white">
                             {title}
                         </h3>
+
                         <p className="mt-2 text-sm text-white/70">
                             {desc}
                         </p>
                     </div>
                 ))}
-            </div>
-
-            {/* Note */}
-            <div className={`mt-6 flex items-start gap-3 p-5 ${glassCard.base}`}>
-                <Info className="mt-0.5 h-5 w-5 shrink-0 text-secondary" />
-                <p className="text-sm leading-relaxed text-white/70">
-                    নোট: গাড়ি পার্কিং আলাদা ক্রয় করতে হবে।
-                </p>
             </div>
         </Section>
     );

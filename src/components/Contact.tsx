@@ -25,7 +25,7 @@ const whatsappContact = {
     title: "WhatsApp-এ বার্তা দিন",
     value: SITE.phone,
     href: `https://wa.me/${SITE.phoneHref}?text=${encodeURIComponent(
-        "আসসালামু আলাইকুম। মারিয়ামস টাওয়ার সম্পর্কে কিছু জানতে চাই।"
+        "আসসালামু আলাইকুম। বন্ধু নীড় - ২ সম্পর্কে কিছু জানতে চাই।"
     )}`,
 };
 
